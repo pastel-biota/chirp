@@ -10,7 +10,7 @@ const { headConfig: { title: providedTitle, description } } = Astro.props;
 
 const deployOrigin = new URL(import.meta.env.DEPLOYED_ORIGIN);
 
-const title = providedTitle === null ? `Chirp - ${deployOrigin.hostname ?? ""}` : `${providedTitle} | Chirp`
+const title = providedTitle === null ? `Chirp 🦜 - ${deployOrigin.hostname ?? ""}` : `${providedTitle} | Chirp 🦜`
 const canonicalUrl = new URL(Astro.url.pathname, deployOrigin).toString();
 
 ---
@@ -31,7 +31,7 @@ const canonicalUrl = new URL(Astro.url.pathname, deployOrigin).toString();
     <meta property="og:url" content={canonicalUrl}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:site_name" content="Chirp">
+    <meta property="og:site_name" content="Chirp 🦜">
     <meta property="og:locale" content="ja_JP">
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content={canonicalUrl}>
