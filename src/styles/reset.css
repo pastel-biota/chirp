@@ -7,4 +7,5 @@
   padding: unset;
   list-style: none;
   color: unset;
+  box-sizing: border-box;
 }

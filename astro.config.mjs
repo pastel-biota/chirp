@@ -8,8 +8,8 @@ import { satteriEmoji } from "satteri-emoji";
 import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
+  site: process.env.DEPLOYED_ORIGIN,
   integrations: [react()],
-
   markdown: {
     shikiConfig: {
       theme: "catppuccin-mocha", // !!!
@@ -18,6 +18,5 @@ export default defineConfig({
       mdastPlugins: [satteriEmoji()],
     }),
   },
-
   adapter: cloudflare(),
 });

@@ -1,5 +1,18 @@
 ---
 import "../styles/global.css";
+import type { HeadTagConfiguration } from "../types/head";
+
+interface Props {
+  headConfig: HeadTagConfiguration;
+}
+
+const { headConfig: { title: providedTitle, description } } = Astro.props;
+
+const deployOrigin = new URL(import.meta.env.DEPLOYED_ORIGIN);
+
+const title = providedTitle === null ? `Chirp - ${deployOrigin.hostname ?? ""}` : `${providedTitle} | Chirp`
+const canonicalUrl = new URL(Astro.url.pathname, deployOrigin).toString();
+
 ---
 
 <html lang="ja">
@@ -8,7 +21,22 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:ital,wght@0,200..900;1,200..900&family=Zen+Kaku+Gothic+Antique:wght@400;800&display=swap" rel="stylesheet">
+    <title>{title}</title>
+    <meta name="title" content={title}>
+    <meta name="description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:site_name" content="Chirp">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content={canonicalUrl}>
+    <meta property="twitter:title" content={title}>
+    <meta property="twitter:description" content={description}>
   </head>
   <slot />
 </html>

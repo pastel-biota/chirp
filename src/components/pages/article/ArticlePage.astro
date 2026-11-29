@@ -33,7 +33,10 @@ const [description, context] = await Promise.all([
 ] as const);
 ---
 
-<HomeLayout>
+<HomeLayout headConfig={{
+  title: post.data.title,
+  description: post.data.description,
+}}>
   <main>
     <header>
       { post.collection === "series" && (

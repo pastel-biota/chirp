@@ -4,7 +4,7 @@
 
 ### 本リポジトリのライセンス
 
-#### ブログサイトのソースコード
+#### ブログサイトのソースコード（他者の著作物を除く）
 
 MIT License で配布しています!
 
@@ -28,4 +28,8 @@ MIT License で配布しています!
 
 - **Reddit Sans** ... [SIL Open Font License](./public/s/adv2026/OFL.txt) の元で、フォントファイルを加工しています
 - **Zen Kaku Gothic Antique** ... [SIL Open Font License](https://fonts.google.com/specimen/Zen+Kaku+Gothic+Antique/license)
+
+### サイトアイコン著作元について
+
+Twitter, Inc. による Twemoji のアイコン 🦜 を [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の元で、加工して使用しています!
 

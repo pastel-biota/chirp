@@ -1,9 +1,16 @@
 ---
+import type { HeadTagConfiguration } from "../types/head";
 import ChirpHorizontal from "./assets/chirp-horizontal.svg";
 import WebLayout from "./WebLayout.astro";
+
+interface Props {
+  headConfig: HeadTagConfiguration;
+}
+
+const { headConfig } = Astro.props;
 ---
 
-<WebLayout>
+<WebLayout {headConfig}>
   <body>
     <header>
       <a href="/">
@@ -14,7 +21,41 @@ import WebLayout from "./WebLayout.astro";
         <a class="iris" href="https://iris.harulinwu.me">↗ Iris</a>
       </div>
     </header>
-    <slot />
+    <div class="content">
+      <slot />
+    </div>
+    <footer>
+      <section class="acknowledgements">
+        <p>
+          🦜 This site's icon is Parrot icon from Twemoji by Twitter, Inc. and other contributors, licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> (modified).
+          ・
+          🔠 This website uses fonts licensed under the SIL Open Font License 1.1 -{" "}
+          <a href="/s/adv2026/OFL.txt" target="_blank">
+            Reddit Sans
+          </a> & <a href="https://fonts.google.com/specimen/Zen+Kaku+Gothic+Antique/license" target="_blank">
+            Zen Kaku Gothic Antique
+          </a>
+        </p>
+        <p>
+          📝 The articles excluding the code block snippets are licensed under{" "}
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank">CC BY-NC 4.0</a>.
+          ・
+          💻 The code block snippets in the articles are licensed under MIT-0.
+          ・
+          📚 This blog site's source code excluding the article files and third-party assets is licensed under MIT.
+        </p>
+      </section>
+      <section class="links">
+        <a href="https://github.com/pastel-biota/chirp" target="_blank">
+          GitHub
+        </a>
+        <span>•</span>
+        <a href="https://f4n.dev" target="_blank">
+          f4n.dev
+        </a>
+      </section>
+    </footer>
   </body>
 </WebLayout>
 
@@ -28,12 +69,17 @@ import WebLayout from "./WebLayout.astro";
     padding: max(36px, 2.5vw) 64px;
     max-width: max(1200px, 60vw);
     margin-inline: auto;
+    min-height: 100dvh;
 
     @media screen and (max-width: 640px) {
       padding: 5vw 3vw;
       max-width: 100%;
       gap: 24px;
     }
+  }
+
+  .content {
+    flex: 1;
   }
 
   header {
@@ -60,6 +106,35 @@ import WebLayout from "./WebLayout.astro";
 
   .iris {
     color: #3492DF;
+  }
+
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px dotted #aaa;
+    margin-top: 60px;
+    padding-bottom: 5vh;
+    padding-top: 12px;
+    font-size: 0.8em;
+    letter-spacing: 5%;
+    color: #999;
+
+    a {
+      text-decoration: underline;
+    }
+
+    section.acknowledgements {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
   }
 </style>
 

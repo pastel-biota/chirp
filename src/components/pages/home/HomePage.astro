@@ -11,7 +11,10 @@ const { posts } = Astro.props;
 
 ---
 
-<HomeLayout>
+<HomeLayout headConfig={{
+  title: null,
+  description: "Flisan が、日々見つけた（断片的な）知見や思いを放り投げている場所です。"
+}}>
   <main>
     <aside>
       <p>日々見つけた（断片的な）知見や思いを放り投げている場所です。</p>
