@@ -1,0 +1,29 @@
+{
+  "labels": {
+    "home": "Home Network",
+    "rose": "Rose",
+    "lxc-dev.s.f4n.dev": "LXC",
+    "dev.s.f4n.dev": "dev",
+    "lxc-rose.k3s.s.f4n.dev": "LXC",
+    "rose.k3s.s.f4n.dev": "pot",
+    "hydrangea": "Hydrangea",
+    "lxc-nas.s.f4n.dev": "QEMU",
+    "nas.s.f4n.dev": "OMV",
+    "lxc-hydrangea.k3s.s.f4n.dev": "LXC",
+    "hydrangea.k3s.s.f4n.dev": "pot",
+    "anemone": "Anemone",
+    "lxc-anemone.k3s.s.f4n.dev": "LXC",
+    "anemone.k3s.s.f4n.dev": "pot",
+    "lxc-plane-geometry": "",
+    "lxc-plane-1": "",
+    "lxc-plane-2": "",
+    "user.a.f4n.dev": "Keycloak",
+    "k3s.a.f4n.dev": "H. lamp",
+    "vllm.s.f4n.dev": "vLLM",
+    "argocd.a.f4n.dev": "Argo.",
+    "iris.a.f4n.dev": "Irids.",
+    "iris-api.a.f4n.dev": "Iris",
+    "lxc-nemophila.s.f4n.dev": "LXC",
+    "nemopila.s.f4n.dev": "nemophila"
+  }
+}

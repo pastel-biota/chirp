@@ -1,0 +1,46 @@
+---
+import DateTag from "../../../../../domain/articles/DateTag.astro";
+
+interface Props {
+  date: number;
+}
+
+const { date } = Astro.props;
+
+---
+
+<article>
+  <div class="date-tag">
+    <DateTag {date} />
+  </div>
+  <p>
+    執筆はできています! 公開日になると表示されます
+  </p>
+</article>
+
+<style>
+  article {
+    display: flex;
+    gap: 2px;
+    align-items: stretch;
+    justify-content: stretch;
+
+    @media screen and (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+
+  .date-tag {
+    background-color: hsl(from var(--theme-identity) h 20 60);
+    color: white;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    padding: 4px 32px;
+    background: var(--bg-stained);
+    width: 100%;
+  }
+</style>
+

@@ -1,0 +1,142 @@
+---
+let fadeIndexCountMut = 0;
+function countAndIncrease(): number {
+  const current = fadeIndexCountMut;
+  fadeIndexCountMut += 1;
+  return current;
+}
+---
+
+<header>
+  <section class="title">
+    <hgroup class="en-main">
+      <aside data-fade-index={countAndIncrease()}>2026-12 Flisan's Alone Advent Calendar</aside>
+      <h1 data-fade-index={countAndIncrease()}>
+        GARDENING MY<br>OWN INFRASTRUCTURE
+      </h1>
+    </hgroup>
+    <hgroup class="ja-sub">
+      <aside data-fade-index={countAndIncrease()}>フライさんアドベントカレンダー 2026</aside>
+      <h1 data-fade-index={countAndIncrease()}>
+        おうちインフラを振り返る<br>
+        アドベントカレンダー
+      </h1>
+    </hgroup>
+  </section>
+  <p class="instruction" data-fade-index={countAndIncrease()}>
+    前々から進めていたおうちインフラが育ってきたので、<br>
+    そのノウハウをご紹介する記事シリーズです!
+  </p>
+  <section class="disclaimer" data-fade-index={countAndIncrease()}>
+    <aside>
+      本文に AI 生成文章を部分的に用いています。また、理解や認識確認の補助のために AI を用いています。 内容は私の体験に基づくものです!
+    </aside>
+    <aside>
+      内容は個人のレベルでの体験によるものです。内容には誤りがあることがあります。利活用の際は、ご自身でも検証/検討を行っていただくようお願いいたします。
+    </aside>
+  </section>
+</header>
+
+<style>
+  *[data-fade-index] {
+    animation: 0.5s calc(attr(data-fade-index number) * 0.15s + 0.3s) fade-in both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0%; transform: translateY(-20px) }
+    to { opacity: 100%; transform: translateY(0px) }
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  section.title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  hgroup.en-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    aside {
+      border: 1px solid var(--theme);
+      width: fit-content;
+      padding: 1px 6px;
+      color: var(--theme);
+      text-transform: uppercase;
+    }
+
+    h1 {
+      background: url("/s/adv2026/mask.svg");
+      background-size: cover;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+      font-size: max(2em, 4cqw);
+      line-height: 110%;
+      letter-spacing: 2px;
+
+      @media screen and (max-width: 1000px) {
+        font-size: max(1.3em, 8cqw);
+        letter-spacing: 1px;
+      }
+    }
+  }
+
+  hgroup.ja-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    aside, h1 {
+      background: url("/s/adv2026/mask-blue.svg");
+      background-size: cover;
+      background-position-y: center;
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    aside {
+      color: var(--theme);
+      font-size: max(1.3em, 1cqw);
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: max(1.5em, 3cqw);
+      line-height: 110%;
+      letter-spacing: -2px;
+
+      @media screen and (max-width: 1000px) {
+        font-size: max(1.3em, 7cqw);
+        letter-spacing: 1px;
+      }
+    }
+  }
+ 
+  p.instruction {
+    color: hsl(from var(--theme) h s calc(l - 20));
+  }
+
+  section.disclaimer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    aside {
+      border: 1px solid hsl(from var(--theme) h s calc(l - 10));
+      color: hsl(from var(--theme) h s calc(l - 20));
+      padding: 4px 8px;
+      line-height: 110%;
+      font-size: 0.95em;
+    }
+  }
+</style>

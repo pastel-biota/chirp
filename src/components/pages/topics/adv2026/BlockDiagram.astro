@@ -1,0 +1,39 @@
+---
+import { Scene } from "./components/Scene";
+---
+
+<figure id="adv2026-block-diagram">
+  <Scene client:only="react" />
+  <div class="overlay" />
+</figure>
+
+<style>
+  figure {
+    position: sticky;
+    top: 16px;
+
+    @media screen and (max-width: 640px) {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    width: 100%;
+    aspect-ratio: 3/2;
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset #ffffff 0px 0px 20px 16px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      max-width: 100%;
+    }
+  }
+</style>
+
+

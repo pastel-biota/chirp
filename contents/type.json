@@ -1,0 +1,9 @@
+{
+  "snippet": { "label": "設定スニペット" },
+  "log": { "label": "ログ" },
+  "post-mortem": { "label": "ポストモーテム" },
+  "microblog": { "label": "マイクロブログ" },
+  "howto": { "label": "紹介" },
+  "introspection": { "label": "内省" }
+}
+

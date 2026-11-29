@@ -1,0 +1,47 @@
+---
+interface Props {
+  date: number;
+}
+
+const { date } = Astro.props;
+---
+
+<div>
+  <span class="day">DAY</span>
+  <span class="number">{date}</span>
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px;
+    width: 4rem;
+    letter-spacing: -5%;
+    text-align: center;
+
+    @media screen and (max-width: 640px) {
+      padding: 2px 20px;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .year {
+      font-size: 0.9rem;
+      letter-spacing: 0%;
+      padding-bottom: 0.2rem;
+    }
+
+    .day {
+      font-size: 1.3rem;
+      line-height: 100%;
+    }
+
+    .number {
+      font-size: 1.8rem;
+      line-height: 100%;
+      font-weight: 700;
+    }
+  }
+</style>

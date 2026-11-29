@@ -1,0 +1,24 @@
+---
+import { marked } from "marked";
+import "../styles/markdown.css";
+
+interface Props {
+  class: string;
+  trustedMarkdown: string;
+  level: "text" | "paragraph";
+}
+
+const { class: clazz, trustedMarkdown, level = "text" } = Astro.props;
+
+const html = await marked(trustedMarkdown);
+---
+
+<div
+  set:html={html}
+  class:list={{
+    [clazz]: true,
+    text: level === "text" || level === "paragraph",
+    paragraph: level === "paragraph",
+  }}
+/>
+

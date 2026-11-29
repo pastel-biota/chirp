@@ -1,0 +1,34 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import "../../../styles/markdown.css";
+
+interface Props {
+  post: CollectionEntry<"blog">,
+}
+
+const { post } = Astro.props;
+
+const rendered = await render(post);
+const Content = rendered.Content;
+
+---
+
+<article class:list={["text", "paragraph", "article"]}>
+  <Content />
+</article>
+
+<style>
+  article {
+    color: var(--theme-text);
+
+    max-width: min(800px, 60vw);
+    margin-inline: auto;
+    width: 100%;
+
+    @media screen and (max-width: 640px) {
+      padding: 0.5vw;
+      max-width: 100%;
+      gap: 24px;
+    }
+  }
+</style>

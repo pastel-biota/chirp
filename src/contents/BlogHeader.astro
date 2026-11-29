@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  shrinkOnSm?: boolean | undefined;
+}
+
+const { post, shrinkOnSm = false } = Astro.props;
+const [aiUsage, type] = await Promise.all([
+  getEntry(post.data.aiUsage),
+  getEntry(post.data.type),
+] as const);
+
+---
+
+<hgroup class:list={{ "shrink-on-sm": shrinkOnSm }}>
+  <h1>{post.data.title}</h1>
+  <div class="meta">
+    <h2>{type.data.label}</h2>
+    <ul>
+      {post.data.tags.map((tag) => (
+        <li>
+          #{tag}
+        </li>
+      ))}
+    </ul>
+    <aside>{aiUsage.data.label}</aside>
+  </div>
+</hgroup>
+
+<style>
+  hgroup {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 4px 8px;
+    background: var(--bg-stained);
+    padding: 16px 24px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  h2 {
+    grid-area: type;
+    background-color: var(--theme-background);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 100%;
+    width: fit-content;
+    height: fit-content;
+    letter-spacing: -10%;
+    text-wrap: nowrap;
+  }
+
+  ul {
+    grid-area: tags;
+    display: flex;
+    flex: 1;
+    color: var(--theme-text);
+    gap: 4px;
+
+    li {
+      text-wrap: nowrap;
+    }
+  }
+
+  aside {
+    grid-area: ai;
+    border: 1px solid var(--theme-background);
+    color: var(--theme-identity);
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 100%;
+    width: fit-content;
+    letter-spacing: -4%;
+  }
+
+  h1 {
+    grid-area: title;
+    width: 100%;
+    letter-spacing: -5%;
+    font-size: 1.5rem;
+    line-height: 130%;
+    color: var(--theme-text);
+  }
+
+  @media screen and (max-width: 640px) {
+    .shrink-on-sm {
+      h1 { font-size: 1.25rem; }
+      h2, aside { font-size: 0.85rem; }
+    }
+  }
+
+</style>

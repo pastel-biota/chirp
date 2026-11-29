@@ -1,0 +1,48 @@
+
+---
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+
+import BlogHeader from "../../../contents/BlogHeader.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">,
+}
+
+const { post } = Astro.props;
+
+---
+
+<a href=`/a/${post.id}`>
+  <article>
+    <BlogHeader {post} />
+    <p class="description">{post.data.description}</p>
+    <p class="guide">↗ クリックして読む</p>
+  </article>
+</a>
+
+<style>
+  p.description {
+    margin-top: 8px;
+    width: 100%;
+    letter-spacing: -5%;
+    font-size: 1rem;
+    color: var(--theme-identity);
+  }
+
+  p.guide {
+    width: 100%;
+    letter-spacing: -5%;
+    font-size: 0.85rem;
+    color: var(--theme-identity);
+  }
+
+  a:is(:focus, :hover) {
+    article {
+      background-color: hsl(from var(--theme-light) h s 97);
+    }
+    p.guide {
+      text-decoration: underline;
+    }
+  }
+</style>

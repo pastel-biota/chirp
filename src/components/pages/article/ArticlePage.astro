@@ -1,0 +1,175 @@
+---
+import { type CollectionEntry } from "astro:content";
+import { marked } from "marked";
+
+import BlogHeader from "../../../contents/BlogHeader.astro";
+import TinyMarkdown from "../../../components/TinyMarkdown.astro";
+import HomeLayout from "../../../layouts/HomeLayout.astro";
+import { seriesNames, downcastToBlog, published } from "../../../contents/blog";
+import DateTag from "../../domain/articles/DateTag.astro";
+
+import ArticleMarkdown from "./ArticleMarkdown.astro";
+
+interface Props {
+  post: CollectionEntry<"blog" | "series">,
+}
+
+const { post } = Astro.props;
+
+if(!published(post.data, Temporal.Now.zonedDateTimeISO())) {
+  switch(post.collection) {
+    case "blog":
+      return Astro.redirect("/");
+    case "series":
+      return Astro.redirect(`/s/${post.data.series}`);
+  }
+}
+
+const blogPost = downcastToBlog(post);
+
+const [description, context] = await Promise.all([
+  marked(post.data.description),
+  post.data.context && marked(post.data.context),
+] as const);
+---
+
+<HomeLayout>
+  <main>
+    <header>
+      { post.collection === "series" && (
+        <a class="back-to-series" href={`/s/${post.data.series}`}>
+          ⬅️ {seriesNames[post.data.series]}
+        </a>
+      ) }
+      <div class="blog-header">
+        { post.collection === "series" && (
+          <div class="series-date">
+            <DateTag date={post.data.day} />
+          </div>
+        ) }
+        <BlogHeader shrinkOnSm post={blogPost} />
+      </div>
+      <TinyMarkdown
+        class="description"
+        trustedMarkdown={description}
+        level="text"
+      />
+      <aside>
+        { context && (
+          <section class="context">
+            <hgroup>
+              <h2>前提条件</h2>
+              <span>（環境など）</span>
+            </hgroup>
+            <TinyMarkdown
+              class=""
+              trustedMarkdown={context}
+              level="paragraph"
+            />
+          </section>
+        ) }
+        <section class="policy">
+          <p>日々見つけた（断片的な）知見や思いを放り投げている場所です。</p>
+          <p>
+            ユニバーサルに使える知見かどうかは基本気にしていません。
+            私が普段やっていることの観測や、一つのデータとして見ていただけると幸いです!
+          </p>
+        </section>
+      </aside>
+    </header>
+    <ArticleMarkdown post={blogPost} />
+  </main>
+</HomeLayout>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    max-width: min(1200px, 70vw);
+    margin-inline: auto;
+    width: 100%;
+
+    @media screen and (max-width: 640px) {
+      padding: 0.5vw;
+      max-width: 100%;
+      gap: 24px;
+    }
+  }
+
+  header :global(.description) {
+    margin-top: 16px;
+    color: var(--theme-identity);
+  }
+
+  a.back-to-series {
+    display: inline-block;
+    color: var(--theme-identity);
+    text-decoration: underline;
+    padding-bottom: 8px;
+  }
+
+  .blog-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    width: 100%;
+
+    @media screen and (max-width: 640px) {
+      grid-template-columns: auto;
+      grid-template-rows: auto auto;
+    }
+  }
+
+  .series-date {
+    background-color: var(--theme-identity);
+    color: white;
+  }
+
+  aside {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media screen and (max-width: 640px) {
+      margin-top: 20px;
+    }
+  }
+
+  section {
+    background: var(--bg-stained);
+    color: var(--theme-identity);
+    padding: 16px 24px;
+    line-height: 130%;
+    letter-spacing: -5%;
+
+    @media screen and (max-width: 640px) {
+      padding: 12px 16px;
+    }
+  }
+
+  .policy {
+    font-size: 0.9em;
+  }
+
+  .context {
+    hgroup {
+      display: flex;
+      align-items: baseline;
+    }
+    h2 {
+      margin-bottom: 8px;
+      font-size: 1.4em;
+    }
+    span {
+      font-size: 1em;
+    }
+  }
+
+  article {
+    max-width: max(800px, 50vw);
+    margin-inline: auto;
+  }
+</style>

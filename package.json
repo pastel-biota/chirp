@@ -1,0 +1,37 @@
+{
+  "name": "chirp",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "tsc --noEmit --runExternalCode",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/react": "7.1.9",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@types/react": "19.3.3",
+    "astro": "7.4.11",
+    "marked": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "satteri-emoji": "0.3.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@astrojs/ts-content-mapper": "0.2.0",
+    "@types/three": "0.187.0",
+    "typescript": "7.1.0-beta",
+    "vitest": "5.1.2"
+  }
+}

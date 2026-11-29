@@ -1,0 +1,47 @@
+---
+import HomeLayout from "../../../../layouts/HomeLayout.astro";
+import BlockDiagram from "./BlockDiagram.astro";
+import ArticleList from "./ArticleList.astro";
+import RenderedAt from "./RenderedAt.astro";
+import Header from "./Header.astro";
+
+---
+
+<HomeLayout>
+  <div class="root">
+    <div class="content">
+      <Header />
+      <RenderedAt />
+      <ArticleList />
+    </div>
+    <BlockDiagram />
+  </div>
+</HomeLayout>
+
+<style :global>
+  @view-transition {
+    navigation: auto;
+  }
+</style>
+
+<style>
+  .root {
+    --theme: #3492DF;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    
+    @media screen and (max-width: 1000px) {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+</style>
+

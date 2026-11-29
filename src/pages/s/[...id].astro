@@ -1,0 +1,36 @@
+---
+import { type GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+import ArticlePage from "../../components/pages/article/ArticlePage.astro";
+import { downcastToBlog, published, type SeriesIds } from "../../contents/blog";
+
+interface Props {
+  series: SeriesIds;
+  post: CollectionEntry<"series">;
+}
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("series");
+  return posts.map((post) => {
+    return {
+      params: { id: post.id, series: post.data.series },
+      props: { series: post.data.series, post }
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+
+const renderedAt = Temporal.Now.zonedDateTimeISO();
+
+if(!published(downcastToBlog(post).data, renderedAt)) {
+  console.log(" ... Not published article yet");
+  return Astro.rewrite("/404");
+}
+
+---
+
+<ArticlePage {post} />
+

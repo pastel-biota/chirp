@@ -1,0 +1,95 @@
+---
+const renderedAt = Temporal.Now.zonedDateTimeISO();
+
+const endOfDynamicUpdate = Temporal.ZonedDateTime.from("2026-12-24T12:00:00+09:00[Asia/Tokyo]")
+const noLongerUpdating = renderedAt.until(endOfDynamicUpdate).total("minute") <= 0;
+
+const { year, month, day, hour, minute } = renderedAt;
+
+if(noLongerUpdating) {
+  return "";
+}
+
+---
+
+<section id="rendered-at" data-built-date={renderedAt.toString({ timeZoneName: "never" })}>
+  <p>
+    {year}/{month}/{day} {hour.toString().padStart(2, "0")}:{minute.toString().padStart(2, "0")}
+    ビルド段階での公開状況です。
+  </p>
+  <p id="building">
+    <i class="ping" />
+    公開情報の反映が遅れています? ビルド中かもしれません。
+  </p>
+  <p id="stale">
+    <em>しばらくページがビルドされていません! 何か詰まっているかもしれません。</em><br>
+    筆者が気付き次第戻します...!
+  </p>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 4px solid var(--theme-identity);
+    background: var(--bg-stained);
+    padding: 6px 16px;
+    color: var(--theme-identity);
+  }
+
+  #building, #stale {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ping {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 100%;
+    background-color: var(--theme-light);
+    box-shadow: 0px 0px 6px 1px var(--theme-light);
+
+    animation: 1s ping infinite step-end;
+  }
+
+  @keyframes ping {
+    0% { background-color: var(--theme-light); }
+    50% { background-color: var(--theme-identity); }
+  }
+</style>
+
+<script>
+  function main() {
+    const tag = document.getElementById("rendered-at");
+    const building = document.getElementById("building");
+    const stale = document.getElementById("stale");
+    if(tag == null || building == null || stale === null) {
+      return;
+    }
+
+    const builtDateText = tag.dataset.builtDate;
+    if(builtDateText === undefined) {
+      return;
+    }
+
+    const builtDate = new Date(builtDateText);
+    const now = new Date();
+
+    const jstHour = (now.getUTCHours() + 9) % 24;
+    if(jstHour === 0) {
+      building.style.display = "flex";
+    }
+
+    const diffSeconds = now.getTime() - builtDate.getTime()
+    const diffHour = diffSeconds / 1000 / 60 / 60;
+
+    if(diffHour >= 4) {
+      stale.style.display = "inline-block";
+    }
+  }
+
+  main();
+</script>

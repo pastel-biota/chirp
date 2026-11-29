@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import ArticleLink from "./components/ArticleLink/index.astro";
+
+const articles = (await getCollection("series"))
+  .filter((article) => article.data.series === "adv2026");
+---
+
+<ul>
+  {Array.from({ length: 25 }).map((_, index) => (
+    <li>
+      <ArticleLink post={articles[index] ?? null} date={index + 1} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+</style>
+

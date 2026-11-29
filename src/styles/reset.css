@@ -1,0 +1,10 @@
+*, *:after, *:before {
+  appearance: none;
+  text-decoration: none;
+  font-size: unset;
+  font-weight: unset;
+  margin: unset;
+  padding: unset;
+  list-style: none;
+  color: unset;
+}

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostedArticleLink from "./PostedArticleLink.astro";
+import UnpublishedArticleLink from "./UnpublishedArticleLink.astro";
+import UndoneArticleLink from "./UndoneArticleLink.astro";
+
+import { published } from "../../../../../../contents/blog";
+
+interface Props {
+  post: CollectionEntry<"series"> | null;
+  date: number;
+}
+
+const { post, date } = Astro.props;
+
+const renderedAt = Temporal.Now.zonedDateTimeISO();
+
+---
+
+{ post && published(post.data, renderedAt) && <PostedArticleLink {post} {date} /> }
+{ post && !published(post.data, renderedAt) && <UnpublishedArticleLink {date} /> }
+{ !post && <UndoneArticleLink {date} /> }
+

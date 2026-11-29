@@ -1,0 +1,27 @@
+---
+import { type GetStaticPaths } from "astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+import ArticlePage from "../../components/pages/article/ArticlePage.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">,
+}
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog");
+  return posts.map((post) => {
+    return {
+      params: { id: post.id },
+      props: { post }
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+
+---
+
+<ArticlePage {post} />
+

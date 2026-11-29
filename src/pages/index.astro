@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+
+import HomePage from "../components/pages/home/HomePage.astro";
+
+const posts = await getCollection("blog");
+
+---
+
+<HomePage {posts} />

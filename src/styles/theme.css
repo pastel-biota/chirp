@@ -1,0 +1,43 @@
+:root {
+  --theme-light: #AADC9E;
+  --theme-primary: #7FCC6D; 
+  --theme-background: #59A147;
+  --theme-identity: #4D7D41;
+  --theme-text: #273C22;
+
+  --bg-stained: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    hsl(from var(--theme-light) h s 94) 4px,
+    hsl(from var(--theme-light) h s 94) 8px
+  );
+
+  --font-mono: 
+    Victor Mono, VictorMono Nerd Font,
+    PlemolJP, PlemolJP Console, PlemolJP Console Nerd Font,
+    Fira Code, Fira Code Nerd Font,
+    JetBrains Mono,
+    Menlo,
+    Source Code Pro,
+    monospace;
+
+  --font-sans-serif:
+    Reddit Sans,
+    Inter,
+    Roboto,
+    Zen kaku Gothic Antique,
+    Noto Sans CJK JP, Noto Sans JP,
+    system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI',
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+}
+
+body {
+  font-family: var(--font-sans-serif);
+}

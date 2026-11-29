@@ -1,0 +1,65 @@
+---
+import ChirpHorizontal from "./assets/chirp-horizontal.svg";
+import WebLayout from "./WebLayout.astro";
+---
+
+<WebLayout>
+  <body>
+    <header>
+      <a href="/">
+        <ChirpHorizontal />
+      </a>
+      <div class="pastel-biota">
+        <p class="part">PART OF PASTEL BIOTA</p>
+        <a class="iris" href="https://iris.harulinwu.me">↗ Iris</a>
+      </div>
+    </header>
+    <slot />
+  </body>
+</WebLayout>
+
+<style>
+  body {
+    container: root-layout / size;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: max(36px, 2.5vw) 64px;
+    max-width: max(1200px, 60vw);
+    margin-inline: auto;
+
+    @media screen and (max-width: 640px) {
+      padding: 5vw 3vw;
+      max-width: 100%;
+      gap: 24px;
+    }
+  }
+
+  header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    @media screen and (max-width: 640px) {
+      align-items: center;
+    }
+  }
+
+  .pastel-biota {
+    line-height: 110%;
+    font-size: 0.8rem;
+  }
+
+  .part {
+    color: var(--theme-background);
+    @media screen and (max-width: 640px) {
+      display: none;
+    }
+  }
+
+  .iris {
+    color: #3492DF;
+  }
+</style>
+

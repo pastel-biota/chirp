@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BlogHeader from "../../../../../../contents/BlogHeader.astro";
+import { downcastSeriesToBlog } from "../../../../../../contents/blog";
+
+import DateTag from "../../../../../domain/articles/DateTag.astro";
+
+interface Props {
+  post: CollectionEntry<"series">;
+  date: number;
+}
+
+const { post, date } = Astro.props;
+
+---
+
+<a href=`/s/${post.id}`>
+  <article>
+    <div class="day-number">
+      <div class="date-tag">
+        <DateTag {date} />
+      </div>
+      <BlogHeader post={downcastSeriesToBlog(post)} />
+    </div>
+    <p class="description">{post.data.description}</p>
+    <p class="guide">↗ クリックして読む</p>
+  </article>
+</a>
+
+<style>
+  .day-number {
+    display: flex;
+    gap: 2px;
+    align-items: stretch;
+    justify-content: stretch;
+
+    @media screen and (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+
+  .date-tag {
+    background-color: var(--theme-identity);
+    color: white;
+  }
+
+  p.description {
+    margin-top: 8px;
+    width: 100%;
+    letter-spacing: -5%;
+    font-size: 1rem;
+    color: var(--theme-identity);
+  }
+
+  p.guide {
+    width: 100%;
+    letter-spacing: -5%;
+    font-size: 0.85rem;
+    color: var(--theme-identity);
+  }
+
+  a:is(:focus, :hover) {
+    article {
+      background-color: hsl(from var(--theme-light) h s 97);
+    }
+    p.guide {
+      text-decoration: underline;
+    }
+  }
+</style>
+
