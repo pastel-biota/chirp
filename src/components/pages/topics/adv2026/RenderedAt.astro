@@ -1,5 +1,5 @@
 ---
-const renderedAt = Temporal.Now.zonedDateTimeISO();
+const renderedAt = Temporal.Now.zonedDateTimeISO("Asia/Tokyo");
 
 const endOfDynamicUpdate = Temporal.ZonedDateTime.from("2026-12-24T12:00:00+09:00[Asia/Tokyo]")
 const noLongerUpdating = renderedAt.until(endOfDynamicUpdate).total("minute") <= 0;

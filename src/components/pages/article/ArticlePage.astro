@@ -16,7 +16,7 @@ interface Props {
 
 const { post } = Astro.props;
 
-if(!published(post.data, Temporal.Now.zonedDateTimeISO())) {
+if(!published(post.data, Temporal.Now.zonedDateTimeISO("Asia/Tokyo"))) {
   switch(post.collection) {
     case "blog":
       return Astro.redirect("/");

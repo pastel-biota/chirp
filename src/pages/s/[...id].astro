@@ -23,7 +23,7 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 
-const renderedAt = Temporal.Now.zonedDateTimeISO();
+const renderedAt = Temporal.Now.zonedDateTimeISO("Asia/Tokyo");
 
 if(!published(downcastToBlog(post).data, renderedAt)) {
   console.log(" ... Not published article yet");
