@@ -34,6 +34,7 @@
     "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/ts-content-mapper": "0.2.0",
     "@types/three": "0.187.0",
+    "cf": "1.0.0-rc.6",
     "typescript": "7.1.0-beta",
     "vitest": "5.1.2",
     "wrangler": "4.169.0"
