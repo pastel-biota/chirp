@@ -78,14 +78,14 @@ if(noLongerUpdating) {
     const builtDate = new Date(builtDateText);
     const now = new Date();
     const diffMilliseconds = now.getTime() - builtDate.getTime()
-    const diffHour = diffMilliseconds / 1000 / 60 / 60;
+    const diffHours = diffMilliseconds / 1000 / 60 / 60;
 
     const jstHour = (now.getUTCHours() + 9) % 24;
     if(diffHours > 1 && jstHour === 0) {
       building.style.display = "flex";
     }
 
-    if(diffHour >= 25) {
+    if(diffHours >= 25) {
       stale.style.display = "inline-block";
     }
   }
