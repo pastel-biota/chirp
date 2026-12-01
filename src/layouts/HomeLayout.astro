@@ -11,7 +11,12 @@ const { headConfig } = Astro.props;
 ---
 
 <WebLayout {headConfig}>
-  <body>
+    <body>
+    { import.meta.env.DEV && (
+      <div class="dev">
+        DEVELOPMENT MODE
+      </div>
+    ) }
     <header>
       <a href="/">
         <ChirpHorizontal />
@@ -76,6 +81,18 @@ const { headConfig } = Astro.props;
       max-width: 100%;
       gap: 24px;
     }
+  }
+
+  .dev {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #dd4433;
+    color: #fff;
+    text-align: center;
+    font-size: 0.9em;
+    padding-block: 2px;
   }
 
   .content {
